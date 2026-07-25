@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | Noro</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Noro</span>
+    </div>
+
+    <h2>تسجيل الدخول</h2>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>رقم الهاتف / البريد الإلكتروني</label>
+            <input type="text" id="userIdentity" placeholder="أدخل رقم الهاتف أو الإيميل" required>
+        </div>
+
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="userPassword" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="login-btn">دخول</button>
+    </form>
+
+    <div class="extra-links">
+        <a href="index.html"><i class="fa-solid fa-house"></i> العودة للمتجر</a>
+        <a href="admin.html" class="admin-link"><i class="fa-solid fa-user-shield"></i> دخول الأدمن</a>
+    </div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const identity = document.getElementById("userIdentity").value;
+    
+    // حفظ اسم المستخدم مؤقتاً
+    localStorage.setItem("userLoggedIn", identity);
+    alert("✅ تم تسجيل الدخول بنجاح! مرحباً بك في متجر Noro");
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

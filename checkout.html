@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الشراء | Noro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<div class="checkout-container">
+    <h2><i class="fa-solid fa-truck-fast"></i> إتمام الشراء والتوصيل</h2>
+
+    <form id="checkoutForm">
+        <!-- بيانات العميل -->
+        <div class="section-box">
+            <h3>بيانات الشحن</h3>
+            
+            <div class="form-group">
+                <label for="customerName">الاسم بالكامل *</label>
+                <input type="text" id="customerName" placeholder="أدخل اسمك الثلاثي" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">رقم الهاتف (واتساب) *</label>
+                <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" pattern="[0-9]{11}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="governorate">المحافظة *</label>
+                <select id="governorate" required>
+                    <option value="" disabled selected>اختر المحافظة...</option>
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="الدقهلية">الدقهلية</option>
+                    <option value="الشرقية">الشرقية</option>
+                    <option value="المنوفية">المنوفية</option>
+                    <option value="القليوبية">القليوبية</option>
+                    <option value="البحيرة">البحيرة</option>
+                    <option value="الغربية">الغربية</option>
+                    <option value="بور سعيد">بور سعيد</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="customerAddress">العنوان التفصيلي (الشارع / رقم المبنى / الشقة) *</label>
+                <textarea id="customerAddress" rows="3" placeholder="اكتب عنوانك بالتفصيل لسهولة التوصيل" required></textarea>
+            </div>
+
+            <!-- خيار حفظ البيانات -->
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="saveCustomerData" checked>
+                    <span>💾 حفظ بياناتي (الاسم، الهاتف، العنوان) للطلبات القادمة</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- طرق الدفع -->
+        <div class="section-box">
+            <h3>طريقة الدفع</h3>
+            <div id="paymentMethodsContainer">
+                <!-- يتم تحميل وسائل الدفع المتاحة ديناميكياً بواسطة JS -->
+            </div>
+
+            <!-- تفاصيل الدفع عبر المحفظة الإلكترونية -->
+            <div id="walletDetailsBox" class="wallet-box" style="display: none;">
+                <p>💡 يرجى تحويل إجمالي المبلغ على الرقم التالي:</p>
+                <div class="wallet-number-display">
+                    <strong id="merchantWalletDisplay">--</strong>
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label for="senderWalletPhone">رقم المحفظة التي تم التحويل منها:</label>
+                    <input type="tel" id="senderWalletPhone" placeholder="01xxxxxxxxx" pattern="[0-9]{11}">
+                </div>
+            </div>
+        </div>
+
+        <!-- ملخص الطلب -->
+        <div class="section-box order-summary">
+            <h3>ملخص الطلب</h3>
+            <div id="checkoutCartItems"></div>
+            <hr>
+            <div class="summary-line">
+                <span>إجمالي المنتجات:</span>
+                <span id="subtotalAmount">0 جنيه</span>
+            </div>
+            <div class="summary-line">
+                <span>مصاريف الشحن:</span>
+                <span id="shippingAmount">0 جنيه</span>
+            </div>
+            <div class="summary-line total-line">
+                <span>الإجمالي الكلي:</span>
+                <span id="totalAmount">0 جنيه</span>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-order-btn">تأكيد الطلب عبر الواتساب 💬</button>
+    </form>
+</div>
+
+<script src="checkout.js"></script>
+<!-- استدعاء Firebase SDK عبر CDN -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // تهيئة Firebase بالبيانات الخاصة بمشروعك
+  const firebaseConfig = {
+    apiKey: "AIzaSyCYN675BR_sV5ne3QQ4...", // كودك الموجود بالصورة
+    authDomain: "noro-ab024.firebaseapp.com",
+    projectId: "noro-ab024",
+    storageBucket: "noro-ab024.firebasestorage.app",
+    messagingSenderId: "665279724338",
+    appId: "1:665279724338:web:17c8dc...",
+    measurementId: "G-MKT3RMFJ3X"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+</script>
+<script src="checkout.js"></script>
+
+</body>
+</html>

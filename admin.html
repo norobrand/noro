@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | NORO Store</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        /* تنسيقات أساسية وسريعة للوحة التحكم */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 20px;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .admin-header h1 {
+            font-size: 1.5rem;
+        }
+        .admin-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .orders-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .order-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .order-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .order-date {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .order-body p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .order-items {
+            background-color: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #f1f5f9;
+        }
+        .order-items ul {
+            list-style-type: none;
+            padding-right: 10px;
+        }
+        .order-items li {
+            padding: 3px 0;
+            font-size: 0.9rem;
+        }
+        .order-total {
+            color: #059669;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        .order-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .delete-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- شريط العنوان علوي -->
+        <header class="admin-header">
+            <h1>🛍️ لوحة تحكم NORO Store</h1>
+            <span style="font-size: 0.85rem; background: #334155; padding: 5px 12px; border-radius: 20px;">Firebase Live</span>
+        </header>
+
+        <!-- قسم عرض الطلبات القادمة -->
+        <main>
+            <h2 class="section-title">📦 الطلبات الواردة (تحديث مباشر)</h2>
+            <div id="ordersContainer" class="orders-grid">
+                <p style="text-align: center; color: #64748b; padding: 20px;">جاري تحميل الطلبات من السيرفر...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. استدعاء مكتبات Firebase (Compat Version) -->
+    <!-- ========================================== -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- ========================================== -->
+    <!-- 2. تهيئة Firebase بمفاتيح المشروع الخاص بك -->
+    <!-- ========================================== -->
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCYN675BR_sV5ne3QQ4...", // كود الـ API الخاص بك
+        authDomain: "noro-ab024.firebaseapp.com",
+        projectId: "noro-ab024",
+        storageBucket: "noro-ab024.firebasestorage.app",
+        messagingSenderId: "665279724338",
+        appId: "1:665279724338:web:17c8dc...",
+        measurementId: "G-MKT3RMFJ3X"
+      };
+
+      // تشغيل الفايربيس
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+
+    <!-- ========================================== -->
+    <!-- 3. استدعاء ملف الـ JavaScript الخاص بالأدمن -->
+    <!-- ========================================== -->
+    <script src="admin.js"></script>
+</body>
+</html>

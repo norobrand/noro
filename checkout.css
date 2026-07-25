@@ -1,0 +1,183 @@
+/* --- 🔥 التنسيق العام لصفحة الدفع Checkout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    padding: 20px 10px;
+}
+
+.checkout-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-container h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* --- 📦 الصناديق والتقسيمات --- */
+.section-box {
+    background: #f1f5f9;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.section-box h3 {
+    font-size: 16px;
+    color: #334155;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 6px;
+}
+
+/* --- 📝 حقول المدخلات --- */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #10b981;
+}
+
+/* --- 💾 خيار حفظ البيانات --- */
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #0f172a;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #10b981;
+    cursor: pointer;
+}
+
+/* --- 💳 وسائل الدفع --- */
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #10b981;
+    width: 16px;
+    height: 16px;
+}
+
+.wallet-box {
+    background: #ecfdf5;
+    border: 1px dashed #10b981;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #065f46;
+}
+
+.wallet-number-display {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #047857;
+    margin: 8px 0;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #a7f3d0;
+}
+
+/* --- 🧾 ملخص الحساب --- */
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 8px;
+    color: #475569;
+}
+
+.summary-line.total-line {
+    font-size: 17px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 2px solid #cbd5e1;
+}
+
+/* --- 🚀 زر الإرسال --- */
+.submit-order-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #25d366; /* لون الواتساب */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+}
+
+.submit-order-btn:hover {
+    background-color: #1eb956;
+}
